@@ -31,12 +31,22 @@
     * Help
 """
 
+from django.conf import settings
 from django.urls import reverse
 
-from mdcs.settings import DOCUMENTATION_LINK
 from menu import Menu, MenuItem
 
 from core_main_app.utils.labels import get_form_label, get_data_label
+
+
+def add_configured_links(menu):
+    """Add the [[menu.links]] of nexuslims-deploy.toml that belong to a menu."""
+    for link in settings.NEXUSLIMS_DEPLOY["menu_links"]:
+        if link["menu"] == menu:
+            Menu.add_item(
+                menu,
+                MenuItem(link["label"], link["url"], icon=link["icon"], iconClass="fas"),
+            )
 
 
 Menu.add_item(
@@ -47,37 +57,7 @@ Menu.add_item(
              iconClass="fas")
 )
 
-Menu.add_item(
-    "resources",
-    MenuItem("LINK 1",
-             "https://example.com",
-             icon="fish",
-             iconClass="fas")
-)
-
-Menu.add_item(
-    "resources",
-    MenuItem("LINK 2",
-             "https://example.com",
-             icon="fish",
-             iconClass="fas")
-)
-
-Menu.add_item(
-    "resources",
-    MenuItem("LINK 3",
-             "https://example.com",
-             icon="fish",
-             iconClass="fas")
-)
-
-Menu.add_item(
-    "resources",
-    MenuItem("LINK 4",
-             "https://example.com",
-             icon="fish",
-             iconClass="fas")
-)
+add_configured_links("resources")
 
 
 Menu.items["dashboard"] = []
@@ -119,20 +99,15 @@ Menu.add_item(
 )
 
 
-Menu.add_item(
-    "help", MenuItem("NexusLIMS Documentation",
-                     DOCUMENTATION_LINK,
-                     icon="book",
-                     iconClass="fas")
-)
+if settings.DOCUMENTATION_LINK:
+    Menu.add_item(
+        "help", MenuItem("NexusLIMS Documentation",
+                         settings.DOCUMENTATION_LINK,
+                         icon="book",
+                         iconClass="fas")
+    )
 
-Menu.add_item(
-    "help",
-    MenuItem("Link 5",
-             "https://example.com",
-             icon="chart-line",
-             iconClass="fas")
-)
+add_configured_links("help")
 
 Menu.add_item(
     "help", MenuItem("API Documentation", reverse("swagger_view"), icon="cogs", iconClass="fas")

@@ -13,14 +13,14 @@ Including another URLconf
     1. Add a URL to urlpatterns:  re_path(r'^blog/', include('blog.urls'))
 """
 
+from django.conf import settings
 from django.conf.urls import include
 from django.contrib import admin
 from django.urls import re_path
 from mdcs.core_settings import ADMIN_URLS_PREFIX
 
 from core_main_app.admin import core_admin_site
-
-admin.autodiscover()
+from mdcs_home import views as mdcs_home_views
 
 admin.autodiscover()
 
@@ -57,3 +57,10 @@ urlpatterns = [
     re_path(r"^", include("core_module_text_area_app.urls")),
     re_path(r"^pid/", include("core_linked_records_app.urls")),
 ]
+
+# with SAML single sign-on (and no allauth), /login goes straight to the IdP;
+# placed before core_main_app's own /login
+if settings.ENABLE_SAML2_SSO_AUTH and not settings.ENABLE_ALLAUTH:
+    urlpatterns.insert(
+        0, re_path(r"^login", mdcs_home_views.login, name="core_main_app_login")
+    )

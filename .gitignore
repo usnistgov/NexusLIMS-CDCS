@@ -253,3 +253,6 @@ django-mongoengine/
 # Celery files
 celerybeat-schedule.*
 
+
+# NexusLIMS deployment settings (see nexuslims-deploy.example.toml)
+nexuslims-deploy.toml

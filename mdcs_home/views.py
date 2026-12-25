@@ -1,15 +1,45 @@
 import logging
+from urllib.parse import urlencode
 
 from django.conf import settings
-from django.shortcuts import render
+from django.shortcuts import redirect, render
 from django.urls import reverse
 
 from core_main_app.access_control.exceptions import AccessControlError
 from core_main_app.components.template_version_manager.api import (
     get_global_version_managers,
 )
+from core_main_app.utils.rendering import render as core_render
+from core_main_app.views.user.views import custom_login
 
 logger = logging.getLogger(__name__)
+
+
+def login(request):
+    """Go straight to single sign-on; other cases use the CDCS login view."""
+    if request.method == "GET" and not request.user.is_authenticated:
+        url = reverse("core_main_app_saml2_login")
+        if request.GET.get("next"):
+            url += "?" + urlencode({"next": request.GET["next"]})
+        return redirect(url)
+    return custom_login(request)
+
+
+def saml2_failure(request, exception=None, status=403, **kwargs):
+    """Show the login page with an error when single sign-on fails."""
+    logger.warning("Single sign-on failed: %s", exception)
+    response = core_render(
+        request,
+        "core_main_app/user/login/main.html",
+        assets={"css": ["core_main_app/user/css/login.css"]},
+        context={
+            "page_title": "Login",
+            "with_website_features": "core_website_app" in settings.INSTALLED_APPS,
+            "sso_failed": True,
+        },
+    )
+    response.status_code = status
+    return response
 
 
 def template_list(request):

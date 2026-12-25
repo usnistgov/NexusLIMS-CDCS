@@ -76,6 +76,8 @@ var getResultsPage = function(event) {
             });
             // set html of result_page (still hidden)
             result_page.html(data.results);
+            // set up the NexusLIMS record list (static/nexuslims/js/list.js)
+            $(document).trigger('nexuslims:results-loaded');
             // display the date
             initDisplayDateToggle();
             // permission api calls for the edit button

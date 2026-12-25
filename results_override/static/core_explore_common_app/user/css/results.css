@@ -177,3 +177,9 @@ span.expand {
     flex-grow: 1;
     text-align: left;
 }
+
+/* NexusLIMS record list: keep tooltips above the results (was inline in the list stylesheets) */
+.tooltip {
+    z-index: 20000;
+    position: fixed;
+}

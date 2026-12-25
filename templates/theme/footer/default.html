@@ -5,9 +5,11 @@
     style="width: 100%;">
         <div class="{% if BOOTSTRAP_VERSION|first == "4" %}mr-auto{% elif BOOTSTRAP_VERSION|first == "5"  %}me-auto{% endif %}">
             <div class="p-1 pl-5 flex-grow-1">
-                <a href="https://nist.gov">
-                    <img src="{% static 'img/logo_nist_black.png' %}" alt="nist-logo" class="nist-logo"/>
-                </a>
+                {% if NEXUSLIMS.branding.footer_logo %}
+                {% if NEXUSLIMS.branding.footer_link_url %}<a href="{{ NEXUSLIMS.branding.footer_link_url }}">{% endif %}
+                    <img src="{% static NEXUSLIMS.branding.footer_logo %}" alt="{{ NEXUSLIMS.branding.footer_logo_alt }}" class="nist-logo"/>
+                {% if NEXUSLIMS.branding.footer_link_url %}</a>{% endif %}
+                {% endif %}
             </div>
         </div>
         <div class="p-1 pr-5">

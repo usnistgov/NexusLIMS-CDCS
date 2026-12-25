@@ -1,5 +1,4 @@
-// This file will add target='_blank' attribute to 
-// sharepoint calendar link in the menu
+// Open external menu links in a new tab
 
 // external links in top bar:
 $('nav#nav a[href*="http"]').each(function() {
@@ -15,7 +14,6 @@ $(document).ready(function() {
     // link in side bar (when screen is narrow):
     // only works if you wait until everything has been loaded 
     // (unlike above for the top menu that works right away)
-    $("<i class='fa fa-calendar menu-fa'></i>").insertAfter('div#navPanel a[href*="default.aspx"]> span');
     $("<i class='fa fa-search menu-fa'></i>").insertAfter('div#navPanel a[href*="explore/keyword"]> span');
     $('div#navPanel a[href*="http"]').each(function() {
         $(this).attr('target', '_blank');
@@ -28,12 +26,12 @@ $(document).ready(function() {
 // add id attributes to menus
 $('li > a:contains("Browse and Search")')
     .attr("id", "menu-browse")
-$('li > a:contains("MARLIN")')
-    .attr("id", "menu-calendar")
-$('li > a:contains("NEMO")')
-    .attr("id", "menu-nemo")
-$('li > a:contains("SharePoint")')
-    .attr("id", "menu-sharepoint")
+// links configured in nexuslims-deploy.toml ([[menu.links]]), see theme.html
+var menuLinks = JSON.parse($('#nexuslims-menu-links').text() || '[]');
+menuLinks.forEach(function (link, i) {
+    $('li > a').filter(function () { return $(this).attr('href') === link.url; })
+        .attr("id", "menu-link-" + i);
+});
 $('li > a:contains("Tutorial")')
     .attr("id", "menu-tutorial")
 $('li > a:contains("Help")')
@@ -124,73 +122,33 @@ function create_tour() {
         ],
     });
 
-    menu_tour.addStep({
-        id: 'tut-calendar',
-        title: 'Go to reservation system',
-        text: 'Click here to be brought to the MARLIN reservation calendar system for Nexus instruments',
-        attachTo: {
-            element: '#menu-calendar',
-            on: 'bottom'
-        },
-        buttons: [{
-                text: '<i class="fa fa-arrow-left menu-fa"></i> Back',
-                classes: 'btn btn-default',
-                action: menu_tour.back,
-                label: 'Back'
+    // one step per configured menu link that has a tour_text
+    menuLinks.forEach(function (link, i) {
+        if (!link.tour_text) {
+            return;
+        }
+        menu_tour.addStep({
+            id: 'tut-link-' + i,
+            title: $('<div>').text(link.tour_title || link.label).html(),
+            text: $('<div>').text(link.tour_text).html(),
+            attachTo: {
+                element: '#menu-link-' + i,
+                on: 'bottom'
             },
-            {
-                text: 'Next <i class="fa fa-arrow-right menu-fa"></i>',
-                classes: 'btn btn-primary',
-                action: menu_tour.next,
-                label: 'Next'
-            }
-        ],
-    });
-
-    menu_tour.addStep({
-        id: 'tut-nemo',
-        title: 'Go to NEMO reservation system',
-        text: 'Click here to be brought to the NEMO reservation system for CNST instruments',
-        attachTo: {
-            element: '#menu-nemo',
-            on: 'bottom'
-        },
-        buttons: [{
-                text: '<i class="fa fa-arrow-left menu-fa"></i> Back',
-                classes: 'btn btn-default',
-                action: menu_tour.back,
-                label: 'Back'
-            },
-            {
-                text: 'Next <i class="fa fa-arrow-right menu-fa"></i>',
-                classes: 'btn btn-primary',
-                action: menu_tour.next,
-                label: 'Next'
-            }
-        ],
-    });
-
-    menu_tour.addStep({
-        id: 'tut-sharepoint',
-        title: 'Go to the EM community SharePoint site',
-        text: 'Click here to be brought to the Nexus Electron Microscopy Community SharePoint site (for documents, announcements, etc.)',
-        attachTo: {
-            element: '#menu-sharepoint',
-            on: 'bottom'
-        },
-        buttons: [{
-                text: '<i class="fa fa-arrow-left menu-fa"></i> Back',
-                classes: 'btn btn-default',
-                action: menu_tour.back,
-                label: 'Back'
-            },
-            {
-                text: 'Next <i class="fa fa-arrow-right menu-fa"></i>',
-                classes: 'btn btn-primary',
-                action: menu_tour.next,
-                label: 'Next'
-            }
-        ],
+            buttons: [{
+                    text: '<i class="fa fa-arrow-left menu-fa"></i> Back',
+                    classes: 'btn btn-default',
+                    action: menu_tour.back,
+                    label: 'Back'
+                },
+                {
+                    text: 'Next <i class="fa fa-arrow-right menu-fa"></i>',
+                    classes: 'btn btn-primary',
+                    action: menu_tour.next,
+                    label: 'Next'
+                }
+            ],
+        });
     });
 
     // menu_tour.addStep({
