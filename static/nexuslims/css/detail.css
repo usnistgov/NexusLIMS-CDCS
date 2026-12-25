@@ -1,0 +1,1003 @@
+/* NexusLIMS record detail page (shared by the v1 and current detail stylesheets) */
+.scrollDisabled { /* class to prevent scrolling when modal is shown */
+    position: fixed; 
+    width: 100%;
+    overflow-y:scroll;
+}
+
+.main, .sidebar { /* Set the font style for the page */
+    /*font-family: "Lato", sans-serif;*/
+}
+
+#nav { /* Make sure top nav does not get overlayed */
+    z-index: 100000 !important;
+}
+
+hr {
+    border-top: solid 1px #e0e0e0;
+    border: unset;
+}
+
+/* Link colors */
+a:link {
+    color: #3865a3;
+}
+a:visited {
+    color: #3865a3;
+}
+a:hover {
+    color: #5e7ca3;
+}
+
+button { 
+    cursor: pointer; /* Changes cursor type when hovering over a button */
+    font-size: 12px;
+}
+
+/* Override bootstrap button outline styling */
+.btn:focus,.btn:active {
+    outline: none !important;
+    box-shadow: none;
+    background-color: #ccc;
+}
+
+th,td {
+    font-size: 14px;
+}
+
+.aa_header {
+    font-size: 19px;
+    text-decoration: none;
+    color: black;
+}
+
+.aa_header:hover {
+    cursor: default;
+    color: black;
+}
+
+/* makes it so link does not get hidden behind the header */ 
+a.aa_anchor { 
+    display: block;
+    position: relative;
+    top: -3.5em;
+    visibility: hidden; 
+}
+
+/* makes it so link does not get hidden behind the header */
+a.dataset_anchor {
+   display: block;
+   position: relative;
+   top: -15em;
+   visibility: hidden;
+}
+
+/* Hide for mobile, show later */
+.sidebar {
+  display: block;
+  position: fixed;
+  left: -400px;
+  width: 180px;
+  font-size: 14px;
+  -webkit-transition: all 0.5s ease-in-out 0s;
+  -moz-transition: all 0.5s ease-in-out 0s;
+  -o-transition: all 0.5s ease-in-out 0s;
+  transition: all 0.5s ease-in-out 0s;
+  height: 90vh;
+}
+@media (min-width: 768px) {
+    .sidebar {
+         position: fixed;
+         top: 5em;
+         bottom: 0;
+         left: 0;
+         z-index: 1000;
+         display: block;
+         padding: 20px;
+         margin: 40px;
+         overflow-x: visible;
+         overflow-y: auto; /* Scrollable contents if viewport is shorter than content. */
+         /* border-right: 1px solid #eee; */
+    }
+}
+
+.sidebar.side-expanded {
+    left: 0;
+    padding: 20px;
+    background-color: white;
+    z-index: 100;
+    border: 1px solid #eee;
+}
+
+.sidebar {
+    visibility: hidden; /* Make hidden, to be revealed when jQuery is done paginating results */
+}
+
+.sidebar::-webkit-scrollbar { /* WebKit */
+    width: 0px;
+}
+
+/* Parameters for the acquisition activity links and headers within the sidebar */
+.sidebar a, .sidebar h1 { 
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.sidebar .pagination > li > a, .pagination > li > span {
+    padding: 6px 10px;
+}
+
+/* for sidenav table paginator */
+.sidebar .cdatatableDetails {
+    float: left;
+    margin: 0 0.5em;
+}
+
+.sidebar div.dataTables_paginate {
+    text-align: center !important;
+}
+
+.sidebar div.dataTables_paginate li.paginate_button a i {
+    vertical-align: middle;
+}
+
+.sidebar .table-sm td {
+    padding: 5px;
+    line-height: 1.5em;
+}
+
+.sidebar div { /* Parameters for other text found in the sidebar (e.g. start time) */
+    font-size: 12px;
+}
+
+/* Make rows of sidebar nav table appear as links */
+#nav-table tbody tr {
+    cursor: pointer;
+}
+
+#close-accords-btn, #open-accords-btn, #to-top-btn {
+    margin: 0.5em auto;
+    display: block;
+    width: 100%;
+    font-size: 12px;
+    z-index: 101;
+}
+
+#to-top-btn { /* Parameters for the button which jumps to the top of the page when clicked */
+    visibility: hidden; /* Set button to hidden on default so that it will appear when the page is scrolled */
+    opacity: 0;
+    -webkit-transition: visibility 0.25s linear, opacity 0.25s linear;
+    -moz-transition: visibility 0.25s linear, opacity 0.25s linear;
+    -o-transition: visibility 0.25s linear, opacity 0.25s linear;
+    transition: visibility 0.25s linear, opacity 0.25s linear;
+}
+
+.simple-warning {
+    /*
+       warning banner to show when we revert to a simple
+       display due to the number of datasets present
+    */
+    font-size: smaller;
+    text-align: center;
+    line-height: 1.25em;
+}
+img.simple-filelist-preview {
+    display: none;
+    position: absolute;
+    left: -500px;
+    top: -250px;
+}
+
+.pid-row {
+    overflow-wrap: anywhere;
+}
+
+.slide {
+    display: none;
+}
+
+.slideshow-container {
+    position: relative;
+    margin: auto;
+    margin-bottom: 2em;
+}
+
+img.nx-img {
+   max-height: 500px;
+   max-width: 100%;
+   margin-left: auto; /* Center justify images */
+   margin-right: auto;
+   display: block;
+}
+
+img.nx-img.aa-img {
+    display: block;
+    width: 400px;
+}
+
+img.nx-img.aa-img.hidden {
+    display: none;
+}
+
+.gallery-caption {
+/* controls the layout of "preview X of Y" and "Activity N of M" */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+}
+
+
+.gal-nav { /* Parameters for the 'next' and 'prev' buttons on the slideshow gallery */
+
+}
+
+div#img_gallery {
+  /* make entire gallery unselectable to prevent highlighting when clicking nav buttons */
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  -khtml-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+.gallery-caption > span, .gallery-caption > a { 
+    /* make caption spans selectable */
+    -webkit-touch-callout: text !important;
+    -webkit-user-select: text !important;
+    -khtml-user-select: text !important;
+    -moz-user-select: text !important;
+    -ms-user-select: text !important;
+    user-select: text !important;
+}
+
+div#img_gallery .fa-stack-2x{
+    color: #aaa;
+    -webkit-transition: color 0.25s linear;
+    -moz-transition: color 0.25s linear;
+    -o-transition: color 0.25s linear;
+    transition: color 0.25s linear;
+}
+
+div#img_gallery:hover .fa-stack-2x {
+    color: #337ab7;
+}
+
+div#img_gallery .fa-stack:hover .fa-stack-2x {
+    color: #23527c;
+}
+
+.gal-prev:hover, .gal-next:hover { /* Have a background appear when the prev/next buttons are hovered over */
+}
+
+.no-top-padding { /* class to remove padding and margin from bootstrap columns */
+    padding-top: 0 !important;
+    margin-top: 0 !important;
+}
+
+.nx-caption .row {
+    margin: 0;
+}
+.nx-caption .row > * {
+    padding: 0;
+}
+
+.nx-caption { /* Parameters for the caption text displayed in the image gallery */
+    color: black;
+    font-size: 14px;
+    padding: 8px 12px;
+    width: 100%;
+    text-align: center;
+    margin-top: 0;
+    line-height: 150%;
+}
+
+.gallery-filename {
+    width: 50vw;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+    color: #4b65a0
+}
+
+@media (min-width: 768px) {
+    .gallery-filename {
+        width: 150px;
+    }
+}
+
+@media (min-width: 992px) {
+    .gallery-filename {
+        width: 230px;
+    }
+}
+
+@media (min-width: 1200px) {
+   .gallery-filename {
+        width: 350px;
+   }
+}
+
+.aa_header_row {
+    /* width: 95%; */
+    margin-bottom: .5em;
+    margin-top: 10px;
+}
+
+.aa_header_row .dt_paginate_container {
+    margin-top: 0px;
+}
+
+.accordion { /* Parameters for accordions used to hide parameter / metadata tables */
+    background-color: #eee;
+    color: #444;
+    cursor: pointer;
+    padding: 18px;
+    width: 95%;
+    border: none;
+    text-align: left;
+    outline: none;
+    font-size: 15px;
+    -webkit-transition: 0.4s;
+    -moz-transition: 0.4s;
+    -o-transition: 0.4s;
+    transition: 0.4s;
+}
+
+.active-accordian, .accordion:hover { /* Change color of the accordion when it is active or hovered over */
+    background-color: #ccc;
+}
+
+.accordion:after { /* Parameters for the accordion header while it is open */
+    content: '\002B';
+    color: #777;
+    font-weight: bold;
+    float: right;
+    margin-left: 5px;
+}
+
+.active-accordion:after {
+    content: '\2212';
+}
+
+.panel { /* Parameters for the contents of the accordion */
+    background-color: white;
+    max-height: 0;
+    overflow: hidden;
+    -webkit-transition: max-height 0.2s ease-out; 
+    -moz-transition: max-height 0.2s ease-out; 
+    -o-transition: max-height 0.2s ease-out;
+    transition: max-height 0.2s ease-out;
+    width: 95%;
+}
+
+img.dataset-preview-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 400px;
+    max-width: 400px;
+}
+
+.modal { /* Parameters for modal boxes */
+    display: block;
+    position: fixed;
+    z-index: 1001;
+    padding-top: 100px;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(209,203,203,0.7);
+    -webkit-transition: all 0.25s linear;
+    -moz-transition: all 0.25s linear;
+    -o-transition: all 0.25s linear;
+    transition: all 0.25s linear;
+    visibility: hidden;
+    opacity: 0;
+}
+
+.modal-content { /* Parameters for content within modal boxes */
+    background-color: #fefefe;
+    margin: auto;
+    padding: 20px;
+    border: 1px solid #888;
+    width: max-content;
+}
+
+.close-modal { /* Parameters for 'X' used to close the modal box */
+    color: #000;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.close-modal:hover, /* Changes color of close button and cursor type when hovering over it */
+.close-modal:focus {
+    color: #525252;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+#filelist-modal .modal-body .filelist-header-row {
+    justify-content: space-between;
+}
+
+.help-filelist-modal {
+    font-size: 20px;
+    font-weight: bold;
+    margin-top: 4.5px;
+    vertical-align: top;
+}
+
+i.help-filelist-modal > div.tooltip {
+    opacity: 1;
+}
+i.help-filelist-modal > div.tooltip > div.arrow,
+i.help-filelist-modal > div.tooltip > div.arrow::before {
+    border-bottom-color: #3a65a2;
+}
+i.help-filelist-modal > div.tooltip > div.tooltip-inner {
+    background-color: #e5ecf6;
+    color: #474747;
+    max-width: unset;
+    border: solid #3a65a2 3px;
+    font-size: large;
+    /* font-weight: bold; */
+    padding-left: 1.5em;
+    padding-right: 1.5em;
+    text-align: justify;
+    width: 500px;
+}
+
+.modal-expTitle {
+    font-size: smaller;
+    font-weight: normal;
+}
+
+.modal-expDate {
+    font-size: smaller;
+    font-style: oblique;
+}
+
+code {
+    font-family: "Menlo", "DejaVu Sans Mono", "Liberation Mono", "Consolas", "Ubuntu Mono", "Courier New", "andale mono", "lucida console", monospace;
+    font-size: small;
+}
+
+/* Datatables selected row background) */
+table.filelist-table.dataTable tbody>tr.selected, table.dataTable tbody>tr>.selected {
+background-color: #e5ecf6;
+}
+/* Datatables selected row text color (gray, same as normal) */
+table.filelist-table.dataTable tbody tr.selected, table.dataTable tbody th.selected, 
+table.filelist-table.dataTable tbody td.selected {
+    color: #474747;
+}
+/* Datatables selection download buttons */
+table.filelist-table.dataTable tbody tr.selected i {
+    border: solid 0.1em #ddd;
+    -webkit-transition: none;
+    -moz-transition: none;
+    -o-transition: none;
+    transition: none;
+    transition-property: none;
+}
+table.filelist-table.dataTable tbody tr i {
+    border: solid 0.1em #ddd;
+    -webkit-transition: none;
+    -moz-transition: none;
+    -o-transition: none;
+    transition: none;
+    transition-property: none;
+}
+/* Datatables selected row link color (same as normal) */
+table.filelist-table.dataTable tbody tr.selected a, table.dataTable tbody th.selected a,
+table.filelist-table.dataTable tbody td.selected a {
+    color: #3865a3;
+}
+/* Datatables download button color */
+
+/* Filelisting modal table info styling */
+div#filelist-table_info {
+    font-size: smaller;
+    font-style: italic;
+    padding-top: 0;
+}
+#filelist_info_row {
+    /* Remove spacing before info row to keep things tighter */
+    margin-top: 0;
+}
+#filelist-table_wrapper > .row {
+    margin: 0;
+    align-items: center;
+    margin-top: 0.1em;
+}
+/* Filelist table buttons: */
+div.dt-buttons.btn-group > button {
+    font-size: small;
+    padding-top: 4px;
+    padding-bottom: 4px;
+}
+
+#filelist-json_dl-col,
+#filelist-data_dl-col {
+    padding-right: 5px;
+}
+
+#download-result {
+    font-size: small;
+    padding: 0px 10px;
+    white-space: pre-wrap;
+}
+#download-extra{
+    font-size: small;
+    padding: 0.5em 10px;
+    white-space: break-spaces;
+    line-height: 1.5em;
+}
+#progress_bar {
+    margin-top: 10px;
+}
+#btn-cancel-row {
+    text-align: center;
+    margin-top: 10px;
+}
+#btn-cancel-row button {
+   font-size: small;
+   padding-top: 4px;
+   padding-bottom: 4px;
+}
+.progress-bar {
+    transition: width .1s ease;
+    -o-transition: width .1s ease;
+    -o-transition: width .1s ease;
+}
+
+
+/*
+* Main content
+*/
+
+.main {
+    padding: 20px;
+    -webkit-transition: padding 0.5s ease-in-out 0s;
+    -moz-transition: padding 0.5s ease-in-out 0s;
+    -o-transition: padding 0.5s ease-in-out 0s;
+    transition: padding 0.5s ease-in-out 0s;
+    padding-top: 5px;
+}
+@media (min-width: 768px) {
+.main {
+    padding-right: 40px;
+    padding-left: 220px; /* 180 + 40 */
+}
+}
+.main .page-header {
+    margin-top: 0;
+    border-bottom: none;`
+}
+
+
+.main h1 {
+    font-size: 1.5em;
+}
+
+.main h3 {
+    font-size: 1.1em;
+    margin-bottom: 0.1em;
+}
+
+table.meta-table,
+table.filelist-table {
+    min-width: 25vw;
+}
+
+table.upper-table > tbody > tr > * {
+    border: 0;
+    padding: .1rem;
+    line-height: 1.5;
+    font-size: 0.75em;
+}
+table.upper-table th {
+    font-weight: bold;
+}
+
+table.preview-and-table {
+    margin: 2em auto;
+}
+
+table.preview-and-table td {
+    vertical-align: middle;
+    font-size: 0.9em;
+}
+
+table.meta-table, 
+table.aa-table,
+table.filelist-table,
+table.sample-table {
+    border-collapse: collapse;
+
+}
+
+table.meta-table td, table.meta-table th, 
+table.aa-table td, table.aa-table th,
+table.filelist-table td, table.filelist-table th,
+table.sample-table td, table.sample-table th {
+    padding: 0.3em;
+}
+
+table.meta-table th, 
+table.aa-table th,
+table.filelist-table th,
+table.sample-table th {
+    background-color: #3a65a2;
+    border-color: black;
+    color: white;
+}
+
+table.sample-table td {
+    text-align: center;
+    line-height: 1.2em;
+    vertical-align: middle;
+}
+
+table.sample-table p {
+   margin-bottom: 0.25em;
+   margin-top: 0.25em;
+}
+
+table.filelist-table.dataTable tbody td.select-checkbox:before {
+    top: 64%;
+}
+table.filelist-table.dataTable tr.selected td.select-checkbox:after {
+    top: 44%;
+}
+.filelist-btn {
+    font-weight: 300;
+    font-family: 'Source Sans Pro', sans-serif;
+}
+
+th.parameter-name {
+    font-weight: bold;
+}
+
+td.aa-meta-col {
+    white-space: nowrap;
+}
+
+.table-col {
+    width: 100%;
+}
+
+/* Fix for margins getting messed up inside the AA panels */ 
+.main .dataTables_wrapper .row {
+    margin: 0;
+    /*display: flex;*/
+    align-items: center;
+    margin-top: 0.5em;
+    }
+.main .dataTables_wrapper .row > * {
+    padding: 0;
+}
+.main .dataTables_wrapper ul.pagination > li > a {
+    padding: 0px 8px;
+    }
+
+.main .dataTables_wrapper label {
+    font-size: smaller;
+}
+
+.modal div.dataTables_wrapper div.dataTables_paginate ul.pagination {
+    margin-left: 1em;
+    white-space: nowrap;
+}
+
+.modal table{
+  margin: 0 auto;
+  width: auto;
+  clear: both;
+  border-collapse: collapse;
+  table-layout: fixed;
+  word-wrap: break-word;
+}
+
+/* For loading screen */
+#loading {
+    visibility: visible;
+    opacity: 1;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 500;
+    width: 100vw;
+    height: 100vh;
+    background: #f7f7f7 url(/static/img/bg01.png);
+}
+
+#loading img {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 400px;
+    margin-top: -200px;
+    margin-left: -200px;
+    animation: spinner 1.5s ease infinite;
+}
+
+@media screen and (max-width: 680px) {
+#loading img {
+    width: 200px;
+    margin-top: -100px;
+    margin-left:-100px;
+}
+}
+
+@keyframes spinner {
+to {transform: rotate(360deg);}
+}
+
+.xslt_render {
+    visibility: hidden;
+    opacity: 0;
+}
+
+/* Fix spacing between components */
+.main .row {
+}
+
+/*
+.motivation-text, #session_info_column {
+    margin-top: -40px;
+}
+@media screen and (max-width: 1680px) {
+.motivation-text, #session_info_column {
+    margin-top: -35px;
+}
+}
+@media screen and (max-width: 1280px) {
+.motivation-text, #session_info_column {
+margin-top: -25px;
+}
+}
+@media screen and (max-width: 980px) {
+.motivation-text, #session_info_column {
+margin-top: -20px;
+}
+}
+@media screen and (max-width: 736px) {
+.motivation-text, #session_info_column {
+margin-top: -15px;
+}
+}
+@media screen and (max-width: 480px) {
+    .motivation-text, #session_info_column {
+       margin-top: -10px;
+       margin-right: 50px;
+    }
+    .experimenter-and-date {
+        margin-right: 50px;
+    }
+    #top-button-div {
+        margin-right: 50px;
+    }
+}
+*/
+
+#top-button-div {
+    flex-direction: row-reverse;
+}
+.tooltip {
+    z-index: 100001;
+    position: fixed; 
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    -khtml-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    -webkit-transition: opacity 0.25s linear;
+    -moz-transition: opacity 0.25s linear;
+    -o-transition: opacity 0.25s linear;
+    transition: opacity 0.25s linear;
+    white-space: pre-wrap;
+}
+.tooltip-inner {
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+.btn-sidebar-tooltip {
+    top: 69px !important;
+}
+.btn-sidebar-tooltip .tooltip-arrow{
+    top: 50% !important;
+}
+.btn-top-group {
+    margin: 0.25em;
+}
+@media screen and (max-width: 768px) {
+.btn-top-group {
+    font-size: 10px;
+}
+}
+#btn-sidebar {
+    visibility: hidden;
+    opacity: 0;
+    position: fixed;
+    top: 69px;
+    left: 20px;
+    font-size: 20px;
+    -webkit-transition: opacity 0.5s ease-in-out 0s;
+    -moz-transition: opacity 0.5s ease-in-out 0s;
+    -o-transition: opacity 0.5s ease-in-out 0s;
+    transition: opacity 0.5s ease-in-out 0s;
+    z-index: 50;
+    }
+@media screen and (max-width: 768px) {
+#btn-sidebar {
+    visibility: visible;
+    opacity: 1;
+}
+}
+
+.slideshow-col {
+    padding: 0;
+}
+
+.badge a {
+    color: #fff;
+}
+
+.help-tip {
+    color: #eee;
+}
+.help-tip:hover {
+    color: #aaa;
+}
+
+.warning-tip {
+    color: #f5c636;
+}
+.warning-tip:hover {
+
+}
+
+td.has-warning {
+    color:  #a3a3a3;
+}
+
+.no-cal-warning {
+    color: #a94442;
+    font-style: italic;
+}
+.sup-link {
+    font-size: 0.5em; 
+    top: -1em;
+}
+
+i.param-button {
+    margin-left: 0.5em; 
+    font-size: medium;
+    color: #aaa;
+    border: solid 0.1em #eee;
+    -webkit-transition: color 0.25s linear, border 0.25s linear, background 0.25s linear;
+    -moz-transition: color 0.25s linear, border 0.25s linear, background 0.25s linear;
+    -o-transition: color 0.25s linear, border 0.25s linear, background 0.25s linear;
+    transition: color 0.25s linear, border 0.25s linear, background 0.25s linear;
+}
+i.param-button:hover:not([disabled]) {
+   margin-left: 0.5em; 
+   font-size: medium;
+   color: #5e7ca3;
+   border: solid 0.1em #999;
+   background: #eee;
+}
+i.preview-button {
+  margin-left: 0.5em;
+  font-size: medium;
+  color: #686d97;
+  border: solid 0.1em #eee;
+  -webkit-transition: color 0.25s linear, border 0.25s linear, background 0.25s linear;
+  -moz-transition: color 0.25s linear, border 0.25s linear, background 0.25s linear;
+  -o-transition: color 0.25s linear, border 0.25s linear, background 0.25s linear;
+  transition: color 0.25s linear, border 0.25s linear, background 0.25s linear;
+}
+i.preview-button:hover {
+  margin-left: 0.5em;
+  font-size: medium;
+  color: #5e7ca3;
+  border: solid 0.1em #999;
+  background: #eee;
+}
+
+.row.vertical-align {
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.dataTables_paginate {
+    font-size: 14px;
+}
+.pager-col {
+    padding-top: 20px;
+    width: 100%;
+}
+.aa-img-col {
+    padding-top: 10px;
+    margin-top: 1em;
+}
+.aa-table-col {
+    margin-top: 1em;
+}
+.aa_header_row > .col-md-12 {
+    padding-top: 10px;
+}
+.aa_header_row .dataTables_paginate {
+    float: right;
+}
+
+#nav-table_paginate .page-link {
+  padding: 3px 10px;
+  line-height: 0;
+}
+
+.page-link {
+  line-height: 14px;
+}
+
+#main-column > .row.mt-4 > .col-md-6 {
+  width: 50%;
+  flex: 0 0 50%;
+  max-width: 50%;
+  min-width: 0;
+}
+/* Keep activity preview image + dataset table side by side */
+.aa-content-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+
+.aa-content-row > .aa-img-col {
+  flex: 0 0 33.333333%;
+  max-width: 33.333333%;
+  width: 33.333333%;
+}
+
+.aa-content-row > .aa-table-col {
+  flex: 0 0 66.666667%;
+  max-width: 66.666667%;
+  width: 66.666667%;
+}
+
+/* Prevent the inner DataTables wrapper from shrinking the table area */
+.aa-table-col .table-row > .table-col,
+.aa-table-col .pager-row > .pager-col {
+  flex: 0 0 100%;
+  max-width: 100%;
+  width: 100%;
+}
+
+.aa-table-col .aa-table {
+  width: 100% !important;
+}
+.dt_paginate_container {
+  width: 100%;
+}
+
+.pager-col {
+  width: 100% !important;
+  display: flex;
+  justify-content: flex-end;
+  float: none !important;
+}
+
+.pager-col .dataTables_paginate {
+  margin-left: auto;
+  text-align: right;
+}
+
+.fa-stack{
+    cursor: pointer
+}

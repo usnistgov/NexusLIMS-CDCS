@@ -24,32 +24,6 @@ const get_record_id = async function() {
     }
 }
 
-/**
- * Get the URL to go to the edit page
- */
-openEditRecord = function() {
-    var editRecordUrl = "/dashboard/edit-record";
-    let id = get_record_id();
-    id.then(objectID => {
-        // console.log(`Using record id ${objectID}`);
-        $.ajax({
-            url : editRecordUrl,
-            type : "POST",
-            dataType: "json",
-            data : {
-                "id": objectID
-            },
-            success: function(data){
-                // window.location = data.url;
-                window.open(data.url, '_blank')
-            },
-            error:function(data){
-                var myArr = JSON.parse(data.responseText);
-                $.notify(myArr.message, {style: myArr.tags });
-            }
-        });
-    })
-};
 
 // Set sidebar to open and set top programatically to fill underneath top nav
 openSidebar = function() {
@@ -73,7 +47,65 @@ $( document ).ready(function() {
         trigger: 'hover'
     }); // toggle all tooltips with defaults, except make trigger just hover instead of
         // hover+focus, so they don't stay up after click
-    
+
+    // Override openEditRecord inside document.ready so it runs after detail.js has loaded
+    // and overwritten the top-level definition. Same pattern as redirectToTextEditor.
+    openEditRecord = function() {
+        let id = get_record_id();
+        id.then(objectID => {
+            var permissionsUrl = "/rest/data/permissions/?ids=" + encodeURIComponent('["' + objectID + '"]');
+            $.ajax({
+                url: permissionsUrl,
+                type: "POST",
+                contentType: "application/json; charset=utf-8",
+                success: function(data) {
+                    if (data[objectID]) {
+                        $.ajax({
+                            url: "/dashboard/edit-record",
+                            type: "POST",
+                            dataType: "json",
+                            data: {"id": objectID},
+                            success: function(data) {
+                                window.open(data.url, '_blank');
+                            },
+                            error: function(data) {
+                                var myArr = JSON.parse(data.responseText);
+                                $.notify(myArr.message, myArr.tags);
+                            }
+                        });
+                    } else {
+                        $.notify("You don't have permission to edit this record.", "error");
+                    }
+                },
+                error: function() {
+                    $.notify("An unexpected error occurred while checking permissions.", "error");
+                }
+            });
+        });
+    };
+
+    // Override core's redirectToTextEditor to check write permission first (same pattern
+    // as the explore keyword page), then open in a new tab if allowed.
+    redirectToTextEditor = function(openUrl, selector, param) {
+        var objectID = $("#data_id").html();
+        var permissionsUrl = "/rest/data/permissions/?ids=" + encodeURIComponent('["' + objectID + '"]');
+        $.ajax({
+            url: permissionsUrl,
+            type: "POST",
+            contentType: "application/json; charset=utf-8",
+            success: function(data) {
+                if (data[objectID]) {
+                    window.open(openUrl + '?' + param + '=' + objectID, '_blank');
+                } else {
+                    $.notify("You don't have permission to edit this record.", "error");
+                }
+            },
+            error: function() {
+                $.notify("An unexpected error occurred while checking permissions.", "error");
+            }
+        });
+    };
+
     // add listener to edit record button after the document is ready
     $("#btn-edit-record").on('click', openEditRecord);
     $("#btn-edit-record[data-toggle=tooltip]").tooltip();

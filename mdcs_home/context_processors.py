@@ -1,5 +1,9 @@
-from django.conf import settings # import the settings file
+from django.conf import settings
 
-def doc_link(request):
-    # return the value you want as a dictionnary. you may add multiple values in there.
-    return {'DOCUMENTATION_LINK': settings.DOCUMENTATION_LINK}
+
+def deploy_settings(request):
+    """Deployment settings for the templates (see mdcs_home.deploy_config)."""
+    return {
+        "NEXUSLIMS": settings.NEXUSLIMS_DEPLOY,
+        "DOCUMENTATION_LINK": settings.DOCUMENTATION_LINK,
+    }

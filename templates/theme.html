@@ -10,10 +10,10 @@
 {% endcomment %}
 
 {% block meta %}
-    <meta name="author" content="NIST" />
-    <meta name="description" content="The NIST NexusLIMS system is powered by the Configurable Data Curation System (CDCS), which provides a means for capturing, sharing, and transforming materials data into a structured format that is XML based amenable to transformation to other formats. The data are organized using user-selected templates encoded in XML Schema. These templates are used to create data entry forms. The documents are saved in a non-relational (NoSQL) database, namely MongoDB. The data can be searched and retrieved by a template-driven web-based form or by a RESTful API call. The system also enables the interconnection of CDCS repositories for federated searches."/>
+    <meta name="author" content="{{ NEXUSLIMS.site.meta_author }}" />
+    <meta name="description" content="{{ NEXUSLIMS.site.meta_description }}"/>
     <meta name="generator" content="Django 1.11.20" />
-    <meta name="keywords" content="MDCS, harvest, share, modular, nist, National Institute of Standards and Technology, federated searches, form, REST api, interconnection"/>
+    <meta name="keywords" content="{{ NEXUSLIMS.site.meta_keywords }}"/>
 {% endblock %}
 
 {% block theme_css %}
@@ -30,7 +30,9 @@
     <script src="{% static 'js/main.js' %}"></script>
     <script src="{% static 'js/btn_custom.js' %}"></script>
     <script src="{% static 'js/nexus_buttons.js' %}"></script>
+    {{ NEXUSLIMS.menu_links|json_script:"nexuslims-menu-links" }}
     <script src="{% static 'js/menu_custom.js' %}"></script>
+    <script src="{% static 'nexuslims/js/list.js' %}"></script>
     <script src="{% static 'core_main_app/common/js/debounce.js' %}"></script>
 {% endblock %}
 

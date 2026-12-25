@@ -15,6 +15,7 @@ from core_main_app.utils.logger.logger_utils import (
     set_generic_logger,
     update_logger_with_local_app,
 )
+from mdcs_home import deploy_config
 from .core_settings import *  # noqa: F403
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -36,7 +37,11 @@ ALLOWED_HOSTS = (
 )
 
 # Nexus settings
-DOCUMENTATION_LINK = "http://CHANGE.THIS.VALUE"
+NEXUSLIMS_DEPLOY = deploy_config.load(BASE_DIR)
+""" dict: deployment settings from nexuslims-deploy.toml (links, branding, file URLs)
+"""
+
+DOCUMENTATION_LINK = NEXUSLIMS_DEPLOY["site"]["documentation_url"]
 CAN_ANONYMOUS_ACCESS_PUBLIC_DOCUMENT = True
 VERIFY_DATA_ACCESS = False
 
@@ -92,7 +97,6 @@ CELERYBEAT_SCHEDULER = "django_celery_beat.schedulers:DatabaseScheduler"
 # Application definition
 
 INSTALLED_APPS = (
-    "rest_framework.authtoken",
     "django.contrib.admin",
     "django.contrib.auth",
     "django.contrib.contenttypes",
@@ -159,7 +163,7 @@ MIDDLEWARE = (
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
-        "DIRS": ["templates"],
+        "DIRS": [os.path.join(BASE_DIR, "templates")],
         "APP_DIRS": True,
         "OPTIONS": {
             "context_processors": [
@@ -169,7 +173,7 @@ TEMPLATES = [
                 "django.contrib.messages.context_processors.messages",
                 "core_main_app.utils.custom_context_processors.domain_context_processor",  # Needed by any curator app
                 "django.template.context_processors.i18n",
-                "mdcs_home.context_processors.doc_link"
+                "mdcs_home.context_processors.deploy_settings"
             ],
         },
     },
@@ -209,15 +213,8 @@ STATICFILES_FINDERS = (
 
 STATICFILES_DIRS = [
     os.path.join(BASE_DIR, "results_override", "static"),
+    os.path.join(BASE_DIR, "static"),
 ]
-
-# https://docs.djangoproject.com/en/4.2/topics/files/
-MEDIA_ROOT = "media"
-
-# https://docs.djangoproject.com/en/4.2/ref/contrib/sites/
-SITE_ID = 1
-
-DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 # https://docs.djangoproject.com/en/4.2/topics/files/
 MEDIA_ROOT = "media"
@@ -320,8 +317,8 @@ LOGGER_FILE_APP = os.path.join(BASE_DIR, "logfile_app.txt")
 LOGGER_LEVEL = os.getenv("DJANGO_LOG_LEVEL", "DEBUG")
 LOGGER_CLIENT_LEVEL = os.getenv("DJANGO_LOG_LEVEL", "INFO")
 LOGGER_SERVER_LEVEL = os.getenv("DJANGO_LOG_LEVEL", "DEBUG")
+LOGGER_DB_LEVEL = os.getenv("DJANGO_LOG_LEVEL", "DEBUG")
 LOGGER_APP_LEVEL = os.getenv("DJANGO_LOG_LEVEL", "DEBUG")
-LOGGER_DB_LEVEL = os.getenv("LOGGER_DB_LEVEL", "DEBUG")
 
 LOGGER_MAX_BYTES = 500000
 LOGGER_BACKUP_COUNT = 2
@@ -524,9 +521,8 @@ if ENABLE_SAML2_SSO_AUTH:  # noqa: F405 (core setting)
         server_uri=SERVER_URI,  # noqa: F405 (core setting)
         base_dir=BASE_DIR,  # noqa: F405 (core setting)
     )
-    SAML_ACS_FAILURE_RESPONSE_FUNCTION = (
-        "core_main_app.views.user.views.saml2_failure"
-    )
+    # back to the login page with an error instead of "Permission Denied"
+    SAML_ACS_FAILURE_RESPONSE_FUNCTION = "mdcs_home.views.saml2_failure"
 
 # configure handle server PIDs according to environment settings
 if ENABLE_HANDLE_PID:  # noqa: F405 (core setting)

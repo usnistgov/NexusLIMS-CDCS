@@ -1,3 +1,4 @@
+{% load nexuslims_search %}
 <div>
     {% if data.error %}
         <div class="alert alert-danger"><i class="fas fa-times-circle"></i>
@@ -12,6 +13,18 @@
         <form id="form_search" action="{% url 'core_explore_keyword_app_search' %}" method="POST">
             {% csrf_token %}
             {% include data.query_builder_interface %}
+            {% nexuslims_instruments as instruments %}
+            {% if instruments %}
+            <div class="nx-instrument-filter">
+                <label for="nx-instrument-filter-select">Instrument</label>
+                <select id="nx-instrument-filter-select" class="form-select form-select-sm">
+                    <option value="">All instruments</option>
+                    {% for name in instruments %}
+                    <option value="{{ name }}">{{ name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            {% endif %}
             <div class="d-inline-flex col-sm-12">
                 {% comment %}
                 <div class="col-sm-3">

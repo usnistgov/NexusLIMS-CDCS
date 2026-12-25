@@ -1,0 +1,44 @@
+# NexusLIMS front-end deployment settings
+#
+# Copy this file to nexuslims-deploy.toml in the project folder (it is not
+# committed), or set $NEXUSLIMS_CONFIG to its path. It uses the same format as
+# the NexusLIMS core's nexuslims-deploy.toml; the front end only reads the
+# sections below, so one file can serve both on the same host.
+# Every value is optional. Never put passwords or tokens in this file.
+
+[site]
+documentation_url = "https://docs.example.org/nexuslims"
+meta_author = "Example Lab"
+meta_description = "Experimental records of the Example Lab, built by NexusLIMS"
+meta_keywords = "NexusLIMS, CDCS, microscopy"
+
+[branding]
+# loaded only when DISPLAY_NIST_HEADERS is on
+header_css_url = ""
+header_js_url = ""
+# logo in the page footer: a static file path, and where it links to
+footer_logo = ""
+footer_logo_alt = "Example Lab"
+footer_link_url = "https://www.example.org"
+
+[files]
+# web addresses of the data files and of the previews; the paths in the
+# records (location and preview elements) are appended to them
+dataset_base_url = "https://files.example.org/data/"
+preview_base_url = "https://files.example.org/previews/"
+
+# links in the top menu: menu is "resources" (default) or "help"; icon is a
+# Font Awesome name; a tour_text adds a step to the home page tutorial
+[[menu.links]]
+menu = "resources"
+label = "Reservations"
+url = "https://reservations.example.org"
+icon = "calendar"
+tour_title = "Go to the reservation system"
+tour_text = "Click here to book an instrument."
+
+[[menu.links]]
+menu = "help"
+label = "Data statistics"
+url = "https://stats.example.org"
+icon = "chart-line"

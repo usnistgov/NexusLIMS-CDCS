@@ -5,7 +5,7 @@ import os
 
 SERVER_URI = os.environ["SERVER_URI"] if "SERVER_URI" in os.environ else None
 
-PROJECT_VERSION = os.getenv("PROJECT_VERSION", "3.20.0")
+PROJECT_VERSION = os.getenv("PROJECT_VERSION", "3.24.0")
 """ :py:class:`str`: Project version number.
 """
 
@@ -50,19 +50,19 @@ AUTO_ESCAPE_XML_ENTITIES = True
 DISPLAY_EDIT_BUTTON = True
 """ boolean: Display the edit button on the result page
 """
-DATA_SORTING_FIELDS = ["-last_modification_date"]
+DATA_SORTING_FIELDS = ["-creation_date"]
 """ Array<string>: Default sort fields for the data query.
 """
 DATA_DISPLAYED_SORTING_FIELDS = [
     {
-        "field": "last_modification_date",
-        "display": "Last updated",
-        "ordering": "-last_modification_date",
+        "field": "creation_date",
+        "display": "Reverse chronological order",
+        "ordering": "-creation_date",
     },
     {
-        "field": "last_modification_date",
-        "display": "First updated",
-        "ordering": "+last_modification_date",
+        "field": "creation_date",
+        "display": "Chronological order",
+        "ordering": "+creation_date",
     },
     {"field": "title", "display": "Titles (A-Z)", "ordering": "+title"},
     {"field": "title", "display": "Titles (Z-A)", "ordering": "-title"},
@@ -71,7 +71,7 @@ DATA_DISPLAYED_SORTING_FIELDS = [
 """The default sorting fields displayed on the GUI, Data model field Array"""
 SORTING_DISPLAY_TYPE = "single"
 """Result sorting graphical display type ('multi' / 'single')"""
-DEFAULT_DATE_TOGGLE_VALUE = True
+DEFAULT_DATE_TOGGLE_VALUE = False
 """ boolean: Set the toggle default value in the records list
 """
 DISPLAY_PRIVACY_POLICY_FOOTER = False

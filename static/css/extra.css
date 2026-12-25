@@ -125,6 +125,43 @@ i.results-icon {
     margin: 3px 0.25em 3px 0px;
 }
 
+.list-record-badge.nx-instrument-badge {
+    cursor: pointer;
+}
+
+.list-record-badge.nx-recent {
+    background-color: #f5c636 !important;
+    color: #1f2933;
+    font-weight: 700;
+}
+
+.nx-recent[hidden] {
+    display: none !important;
+}
+
+.list-record-badge.nx-instrument-badge:hover,
+.list-record-badge.nx-instrument-badge:focus-visible {
+    outline: 2px solid #1f2933;
+    outline-offset: 1px;
+}
+
+.nx-instrument-filter {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    margin: 0.5em 0 0.75em;
+}
+
+.nx-instrument-filter label {
+    margin: 0;
+    font-weight: 600;
+}
+
+.nx-instrument-filter select {
+    width: auto;
+    min-width: 14em;
+}
+
 
 .badge-left {
     background-color: #316982 !important;

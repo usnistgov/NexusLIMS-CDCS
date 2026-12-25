@@ -1,0 +1,12 @@
+<div class="form-login">
+    {% if data.sso_failed %}
+        <div class="alert alert-warning text-center" role="alert">Single sign-on did not work. Please try again.</div>
+    {% endif %}
+    <h3><div class="text-center" style="margin: 1em;">Sign in with:</div></h3>
+    <div class="text-center">
+        <a href="{% url 'core_main_app_saml2_login' %}"
+           class="p-2 btn btn-primary text-center">
+            <i class="fas fa-globe"></i> Single Sign-on
+        </a>
+    </div>
+</div>

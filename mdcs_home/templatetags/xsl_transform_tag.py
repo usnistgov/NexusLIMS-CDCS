@@ -2,7 +2,9 @@
 """
 
 from django import template
+from django.conf import settings
 from django.contrib.staticfiles import finders
+from lxml import etree
 
 from core_main_app.commons import exceptions
 from core_main_app.components.template_xsl_rendering import (
@@ -22,6 +24,17 @@ register = template.Library()
 class XSLType(object):
     type_list = "List"
     type_detail = "Detail"
+
+
+def _xslt_params():
+    """XSLT parameters: file and preview base URLs ([files] of
+    nexuslims-deploy.toml) and the URL of the static files."""
+    files = settings.NEXUSLIMS_DEPLOY["files"]
+    return {
+        "datasetBaseUrl": etree.XSLT.strparam(files["dataset_base_url"]),
+        "previewBaseUrl": etree.XSLT.strparam(files["preview_base_url"]),
+        "staticUrl": etree.XSLT.strparam(settings.STATIC_URL),
+    }
 
 
 @register.simple_tag(name="xsl_transform_list")
@@ -56,6 +69,7 @@ def render_xml_as_html(*args, **kwargs):
         XSLType.type_list,
         xsl_transform_id,
         detail_url=detail_url,
+        **_xslt_params(),
     )
 
 
@@ -74,24 +88,15 @@ def render_xml_as_html(*args, **kwargs):
     template_id = kwargs.pop("template_id", None)
     template_hash = kwargs.pop("template_hash", None)
     xsl_transform_id = kwargs.pop("xslt_id", None)
-    xmlName = '"{}"'.format(kwargs.pop('xmlName', ''))
-
-    print(f"xml_content: {xml_content}")
-    print(f"template_id: {template_id}")
-    print(f"template_hash: {template_hash}")
-    print(f"xsl_transform_id: {xsl_transform_id}")
-    print(f"xmlName: {xmlName}")
 
     return _render_xml_as_html(
         xml_content,
         template_id,
         template_hash,
         XSLType.type_detail,
-        xsl_transform_id
+        xsl_transform_id,
+        **_xslt_params(),
     )
-    #     xmlName=xmlName, 
-    #     **kwargs
-    # )
 
 
 def _render_xml_as_html(
@@ -136,8 +141,6 @@ def _render_xml_as_html(
                     xsl_transformation = template_xsl_rendering.list_xslt
                 else:
                     xsl_transformation = template_xsl_rendering.default_detail_xslt
-
-                print(f"xsl_transformation: {xsl_transformation}")
             else:
                 raise Exception(
                     "No template information provided. Default xslt will be used."
